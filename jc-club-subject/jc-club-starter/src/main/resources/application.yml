@@ -1,0 +1,32 @@
+server:
+  port: 3000
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.50.128:3306/jc_club?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: g/TwO/klkOoNSnfxxMDGQGL1OWFRLcdtafzS0HNE1jIgyDJ3SOyBPy2/sFWXPWmflV840H9r2oMJZigOj1P4hw==
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 20
+      min-idle: 20
+      connection-properties: config.decrypt=true;config.decrypt.key=${privateKey}
+      max-active: 100
+      max-wait: 60000
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: 123456
+      filter:
+        stat:
+          enabled: true
+          log-slow-sql: true
+          slow-sql-millis: 2000
+        wall:
+          enabled: true
+        config:
+          enabled: true
+
+
+privateKey: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAJwCWYtBJVrj6sgMvy/Jla55lRm3q/c+HK1jOTCsDXwt5zdyznU49TaMUFBIXfXhO25raYmxWjR+ZeXznDyzQD8CAwEAAQ==

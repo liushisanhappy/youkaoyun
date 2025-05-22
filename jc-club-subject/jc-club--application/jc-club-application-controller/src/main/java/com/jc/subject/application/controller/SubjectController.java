@@ -1,0 +1,21 @@
+package com.jc.subject.application.controller;
+
+import com.jc.subject.infra.basic.entity.SubjectCategory;
+import com.jc.subject.infra.basic.service.SubjectCategoryService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+
+@RestController
+public class SubjectController {
+
+    @Resource
+    private SubjectCategoryService  subjectCategoryService;
+
+    @GetMapping("/text")
+    public String index() {
+        SubjectCategory subjectCategory = subjectCategoryService.queryById(1L);
+        return "111";
+    }
+}
