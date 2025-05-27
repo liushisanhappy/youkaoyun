@@ -1,0 +1,35 @@
+package com.jc.subject.domain.handler.subjcet;
+
+import com.jc.subject.common.enums.SubjectInfoTypeEnum;
+import com.jc.subject.domain.bo.SubjectInfoBO;
+import com.jc.subject.domain.convert.RadioSubjectConvert;
+import com.jc.subject.infra.basic.entity.SubjectRadio;
+import com.jc.subject.infra.basic.service.SubjectRadioService;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+import java.util.LinkedList;
+import java.util.List;
+
+@Component
+public class RadioTypeHandler implements SubjectTypeHandler {
+
+    @Resource
+    private SubjectRadioService  subjectRadioService;
+
+    @Override
+    public SubjectInfoTypeEnum getSubjectInfoType() {
+        return SubjectInfoTypeEnum.RADIO;
+    }
+
+    @Override
+    public void add(SubjectInfoBO subjectInfoBO) {
+        List<SubjectRadio> subjectRadioList=new LinkedList<>();
+        subjectInfoBO.getOptionList().forEach(item->{
+            SubjectRadio subjectRadio = RadioSubjectConvert.INSTANCE.convertBoToCategory(item);
+            subjectRadio.setId(subjectInfoBO.getId());
+            subjectRadioList.add(subjectRadio);
+        });
+        subjectRadioService.batchInsert(subjectRadioList);
+    }
+}
