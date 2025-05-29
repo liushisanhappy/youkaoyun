@@ -1,5 +1,6 @@
 package com.jc.subject.domain.handler.subjcet;
 
+import com.jc.subject.common.enums.IsDeletedEnum;
 import com.jc.subject.common.enums.SubjectInfoTypeEnum;
 import com.jc.subject.domain.bo.SubjectInfoBO;
 import com.jc.subject.domain.convert.JudgeSubjectConvert;
@@ -27,7 +28,8 @@ public class JudgeTypeHandler implements SubjectTypeHandler {
         List<SubjectJudge> subjectJudgeList=new LinkedList<>();
         subjectInfoBO.getOptionList().forEach(item->{
             SubjectJudge subjectJudge = JudgeSubjectConvert.INSTANCE.convertBoToCategory(item);
-            subjectJudge.setId(subjectInfoBO.getId());
+            subjectJudge.setSubjectId(subjectInfoBO.getId());
+            subjectJudge.setIsDeleted(IsDeletedEnum.UN_Deleted.getCode());
             subjectJudgeList.add(subjectJudge);
         });
         subjectJudgeService.batchInsert(subjectJudgeList);

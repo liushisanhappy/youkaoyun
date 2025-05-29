@@ -1,5 +1,6 @@
 package com.jc.subject.application.dto;
 
+import com.jc.subject.common.entity.PageInfo;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -13,7 +14,7 @@ import java.util.List;
  * @since 2025-05-23 21:52:52
  */
 @Data
-public class SubjectInfoDTO implements Serializable {
+public class SubjectInfoDTO extends PageInfo implements Serializable {
     private static final long serialVersionUID = 432555197873319301L;
 /**
      * 主键
@@ -51,5 +52,9 @@ public class SubjectInfoDTO implements Serializable {
     private List<Integer> labelIds;
 
     private List<SubjectAnswerDTO> optionList;
+
+    private Long categoryId;
+
+    private Long labelId;
 }
 

@@ -1,5 +1,6 @@
 package com.jc.subject.domain.handler.subjcet;
 
+import com.jc.subject.common.enums.IsDeletedEnum;
 import com.jc.subject.common.enums.SubjectInfoTypeEnum;
 import com.jc.subject.domain.bo.SubjectInfoBO;
 import com.jc.subject.domain.convert.BriefSubjectConvert;
@@ -24,12 +25,9 @@ public class BriefTypeHandler implements SubjectTypeHandler {
 
     @Override
     public void add(SubjectInfoBO subjectInfoBO) {
-        List<SubjectBrief> subjectBriefList =new LinkedList<>();
-        subjectInfoBO.getOptionList().forEach(item->{
-            SubjectBrief subjectBrief = BriefSubjectConvert.INSTANCE.convertBoToCategory(item);
-            subjectBrief.setId(subjectInfoBO.getId());
-            subjectBriefList.add(subjectBrief);
-        });
-        subjectBriefService.batchInsert(subjectBriefList);
+        SubjectBrief subjectBrief = BriefSubjectConvert.INSTANCE.convertBoToCategory(subjectInfoBO);
+        subjectBrief.setSubjectId(subjectInfoBO.getId());
+        subjectBrief.setIsDeleted(IsDeletedEnum.UN_Deleted.getCode());
+        subjectBriefService.insert(subjectBrief);
     }
 }

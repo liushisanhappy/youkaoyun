@@ -2,6 +2,8 @@ package com.jc.subject.infra.basic.service;
 
 import com.jc.subject.infra.basic.entity.SubjectInfo;
 
+import java.util.List;
+
 /**
  * 题目信息表(SubjectInfo)表服务接口
  *
@@ -43,4 +45,7 @@ public interface SubjectInfoService {
      */
     boolean deleteById(Long id);
 
+    int countByConditon(SubjectInfo subjectInfo, Long categoryId, Long labelId);
+
+    List<SubjectInfo> queryPage(SubjectInfo subjectInfo, Long categoryId, Long labelId, int start, Integer pageSize);
 }

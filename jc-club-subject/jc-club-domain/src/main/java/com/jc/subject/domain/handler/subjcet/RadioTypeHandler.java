@@ -1,5 +1,6 @@
 package com.jc.subject.domain.handler.subjcet;
 
+import com.jc.subject.common.enums.IsDeletedEnum;
 import com.jc.subject.common.enums.SubjectInfoTypeEnum;
 import com.jc.subject.domain.bo.SubjectInfoBO;
 import com.jc.subject.domain.convert.RadioSubjectConvert;
@@ -27,7 +28,8 @@ public class RadioTypeHandler implements SubjectTypeHandler {
         List<SubjectRadio> subjectRadioList=new LinkedList<>();
         subjectInfoBO.getOptionList().forEach(item->{
             SubjectRadio subjectRadio = RadioSubjectConvert.INSTANCE.convertBoToCategory(item);
-            subjectRadio.setId(subjectInfoBO.getId());
+            subjectRadio.setSubjectId(subjectInfoBO.getId());
+            subjectRadio.setIsDeleted(IsDeletedEnum.UN_Deleted.getCode());
             subjectRadioList.add(subjectRadio);
         });
         subjectRadioService.batchInsert(subjectRadioList);

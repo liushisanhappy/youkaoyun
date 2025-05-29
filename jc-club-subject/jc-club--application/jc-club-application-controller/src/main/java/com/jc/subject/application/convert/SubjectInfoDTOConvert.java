@@ -10,10 +10,12 @@ import org.mapstruct.factory.Mappers;
 import java.util.List;
 
 @Mapper
-public interface SubjectInfolDTOConvert {
-    SubjectInfolDTOConvert INSTANCE = Mappers.getMapper(SubjectInfolDTOConvert.class);
+public interface SubjectInfoDTOConvert {
+    SubjectInfoDTOConvert INSTANCE = Mappers.getMapper(SubjectInfoDTOConvert.class);
 
     SubjectInfoBO convertDTOToBo(SubjectInfoDTO subjectInfoDTO);
+
+    SubjectInfoDTO convertBoToDTO(SubjectInfoBO subjectInfoBO);
 
     List<SubjectInfoDTO> convertBoToDTOList(List<SubjectInfoBO> subjectInfoBOList);
 }

@@ -1,5 +1,6 @@
 package com.jc.subject.domain.handler.subjcet;
 
+import com.jc.subject.common.enums.IsDeletedEnum;
 import com.jc.subject.common.enums.SubjectInfoTypeEnum;
 import com.jc.subject.domain.bo.SubjectInfoBO;
 import com.jc.subject.domain.convert.MultipleSubjectConvert;
@@ -27,7 +28,8 @@ public class MultipleTypeHandler implements SubjectTypeHandler {
         List<SubjectMultiple> subjectMultipleList=new LinkedList<>();
         subjectInfoBO.getOptionList().forEach(item->{
             SubjectMultiple subjectMultiple = MultipleSubjectConvert.INSTANCE.convertBoToCategory(item);
-            subjectMultiple.setId(subjectInfoBO.getId());
+            subjectMultiple.setSubjectId(subjectInfoBO.getId());
+            subjectMultiple.setIsDeleted(IsDeletedEnum.UN_Deleted.getCode());
             subjectMultipleList.add(subjectMultiple);
         });
         subjectMultipleService.batchInsert(subjectMultipleList);
