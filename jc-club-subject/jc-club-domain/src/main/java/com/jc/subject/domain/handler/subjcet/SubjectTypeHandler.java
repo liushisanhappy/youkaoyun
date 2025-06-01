@@ -2,6 +2,7 @@ package com.jc.subject.domain.handler.subjcet;
 
 import com.jc.subject.common.enums.SubjectInfoTypeEnum;
 import com.jc.subject.domain.bo.SubjectInfoBO;
+import com.jc.subject.domain.bo.SubjectOptionBO;
 
 public interface SubjectTypeHandler {
     /**
@@ -15,4 +16,6 @@ public interface SubjectTypeHandler {
      * @param subjectInfoBO
      */
     void add(SubjectInfoBO subjectInfoBO);
+
+    SubjectOptionBO query(int subjectId);
 }

@@ -55,5 +55,11 @@ public class SubjectInfoBO extends PageInfo implements Serializable {
     private Long categoryId;
 
     private Long labelId;
+
+    private Integer pageNo=1;
+
+    private Integer pageSize=20;
+
+    private List<String> labelName;
 }
 

@@ -15,6 +15,7 @@ public interface RadioSubjectConvert {
 
     SubjectRadio convertBoToCategory(SubjectAnswerBO subjectAnswerBO);
 
+
     List<SubjectAnswerBO> convertBoToList(List<SubjectRadio> subjectRadioList);
 
 }

@@ -58,10 +58,10 @@ public class SubjectController {
             Preconditions.checkNotNull(subjectInfoDTO.getLabelId(),"标签id不能为空");
             SubjectInfoBO subjectInfoBO = SubjectInfoDTOConvert.INSTANCE.convertDTOToBo(subjectInfoDTO);
             PageResult<SubjectInfoBO> pageResult = subjectInfoDomainService.getSubjectPage(subjectInfoBO);
-            return Result.ok(true);
+            return Result.ok(pageResult);
         } catch (Exception e) {
             log.error("SubjectController.getSubjectPage.error:{}",e.getMessage(), e);
-            return Result.fail("分页失败");
+            return Result.fail("分页查询失败");
         }
     }
 
@@ -72,15 +72,13 @@ public class SubjectController {
                 log.info("SubjectController.querySubjectInfo.subjectInfoDTO:{}",subjectInfoDTO);
             }
             Preconditions.checkNotNull(subjectInfoDTO.getId(),"题目id不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getCategoryId(),"分类id不能为空");
-            Preconditions.checkNotNull(subjectInfoDTO.getLabelId(),"标签id不能为空");
             SubjectInfoBO subjectInfoBO = SubjectInfoDTOConvert.INSTANCE.convertDTOToBo(subjectInfoDTO);
             SubjectInfoBO bo = subjectInfoDomainService.querySubjectInfo(subjectInfoBO);
             SubjectInfoDTO dto = SubjectInfoDTOConvert.INSTANCE.convertBoToDTO(bo);
             return Result.ok(dto);
         } catch (Exception e) {
             log.error("SubjectController.getSubjectPage.error:{}",e.getMessage(), e);
-            return Result.fail("分页失败");
+            return Result.fail("查询题目详情失败");
         }
     }
 }

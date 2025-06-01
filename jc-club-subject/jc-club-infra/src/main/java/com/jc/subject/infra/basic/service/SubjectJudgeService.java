@@ -46,4 +46,6 @@ public interface SubjectJudgeService {
     boolean deleteById(Long id);
 
     void batchInsert(List<SubjectJudge> subjectJudgeList);
+
+    List<SubjectJudge> queryByCondition(SubjectJudge subjectJudge);
 }

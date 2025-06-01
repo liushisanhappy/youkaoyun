@@ -1,5 +1,6 @@
 package com.jc.subject.infra.basic.service;
 
+import com.jc.subject.infra.basic.entity.SubjectMultiple;
 import com.jc.subject.infra.basic.entity.SubjectRadio;
 
 import java.util.List;
@@ -46,4 +47,6 @@ public interface SubjectRadioService {
     boolean deleteById(Long id);
 
     void batchInsert(List<SubjectRadio> subjectRadioList);
+
+    List<SubjectRadio> queryByCondition(SubjectRadio subjectRadio);
 }

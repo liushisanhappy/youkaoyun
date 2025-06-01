@@ -69,6 +69,11 @@ public class SubjectBriefServiceImpl implements SubjectBriefService {
 
     @Override
     public void batchInsert(List<SubjectBrief> subjectBriefList) {
-        subjectBriefDao.insertBatch(subjectBriefList);
+        this.subjectBriefDao.insertBatch(subjectBriefList);
+    }
+
+    @Override
+    public SubjectBrief queryByCondition(SubjectBrief subjectBrief) {
+        return this.subjectBriefDao.queryAllByLimit(subjectBrief);
     }
 }

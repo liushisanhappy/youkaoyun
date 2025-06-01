@@ -1,6 +1,7 @@
 package com.jc.subject.domain.convert;
 
 import com.jc.subject.domain.bo.SubjectAnswerBO;
+import com.jc.subject.domain.bo.SubjectOptionBO;
 import com.jc.subject.infra.basic.entity.SubjectJudge;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
@@ -13,6 +14,7 @@ public interface JudgeSubjectConvert {
 
     SubjectJudge convertBoToCategory(SubjectAnswerBO subjectAnswerBO);
 
-    List<SubjectAnswerBO> convertBoToList(List<SubjectJudge> subjectJudgeList);
+    List<SubjectAnswerBO> convertJudgeToBoList(List<SubjectJudge> subjectJudge);
+
 
 }

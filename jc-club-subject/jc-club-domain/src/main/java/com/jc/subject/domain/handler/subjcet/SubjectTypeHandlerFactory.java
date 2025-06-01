@@ -28,4 +28,6 @@ public class SubjectTypeHandlerFactory implements InitializingBean {
             subjectITypeHandlerMap.put(subjectTypeHandler.getSubjectInfoType(), subjectTypeHandler);
         }
     }
+
+
 }

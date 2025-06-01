@@ -116,7 +116,8 @@ id, subject_name, subject_difficult, settle_name, subject_type, subject_score, s
     </select>
     <select id="countByConditon" resultType="java.lang.Integer">
         select count(1)
-        form subject_info a,subject_mapping b
+        from subject_info a
+        left join subject_mapping b on a.id=b.subject_id
         <where>
             <if test="categoryId!=null">
                 and b.`category_id`=#{categoryId}
@@ -124,8 +125,11 @@ id, subject_name, subject_difficult, settle_name, subject_type, subject_score, s
             <if test="labelId!=null">
                 and b.`label_id`=#{labelId}
             </if>
-            <if test="1==1">
-                and a.subject_difficult=#{subjectInfo.getSubjectDifficult}
+            <if test="subjectInfo.subjectDifficult!=null">
+                and a.subject_difficult=#{subjectInfo.subjectDifficult}
+            </if>
+            <if test="subjectInfo.subjectType!=null">
+                and a.subject_type=#{subjectInfo.subjectType}
             </if>
             <if test="1==1">
                 and a.`is_deleted`=0
@@ -137,7 +141,8 @@ id, subject_name, subject_difficult, settle_name, subject_type, subject_score, s
     </select>
     <select id="queryPage" resultMap="SubjectInfoMap">
         select a.id, a.subject_name, a.subject_difficult, a.settle_name, a.subject_type, a.subject_score, a.subject_parse, a.created_by, a.created_time, a.update_by, a.update_time, a.is_deleted
-        form subject_info a,subject_mapping b
+        from subject_info a
+        left join subject_mapping b on a.id=b.subject_id
         <where>
             <if test="categoryId!=null">
                 and b.`category_id`=#{categoryId}
@@ -145,8 +150,11 @@ id, subject_name, subject_difficult, settle_name, subject_type, subject_score, s
             <if test="labelId!=null">
                 and b.`label_id`=#{labelId}
             </if>
-            <if test="1==1">
-                and a.subject_difficult=#{subjectInfo.getSubjectDifficult}
+            <if test="subjectInfo.subjectDifficult!=null">
+                and a.subject_difficult=#{subjectInfo.subjectDifficult}
+            </if>
+            <if test="subjectInfo.subjectType!=null">
+                and a.subject_type=#{subjectInfo.subjectType}
             </if>
             <if test="1==1">
                 and a.`is_deleted`=0
@@ -155,6 +163,7 @@ id, subject_name, subject_difficult, settle_name, subject_type, subject_score, s
                 and b.`is_deleted`=0
             </if>
         </where>
+        limit #{start}, #{pageSize}
     </select>
 
     <!--新增所有列-->

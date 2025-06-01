@@ -56,5 +56,11 @@ public class SubjectInfoDTO extends PageInfo implements Serializable {
     private Long categoryId;
 
     private Long labelId;
+
+    private Integer pageNo;
+
+    private Integer pageSize;
+
+    private List<String> labelName;
 }
 

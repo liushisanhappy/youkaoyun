@@ -1,6 +1,7 @@
 package com.jc.subject.domain.convert;
 
 import com.jc.subject.domain.bo.SubjectAnswerBO;
+import com.jc.subject.infra.basic.entity.SubjectMapping;
 import com.jc.subject.infra.basic.entity.SubjectMultiple;
 import com.jc.subject.infra.basic.entity.SubjectRadio;
 import org.mapstruct.Mapper;
@@ -14,6 +15,7 @@ public interface MultipleSubjectConvert {
 
     SubjectMultiple convertBoToCategory(SubjectAnswerBO subjectAnswerBO);
 
-    List<SubjectAnswerBO> convertBoToList(List<SubjectMultiple> subjectMultipleList);
+    List<SubjectAnswerBO> convertEntityToBo(List<SubjectMultiple> subjectMultipleList);
+
 
 }

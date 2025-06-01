@@ -1,9 +1,14 @@
 package com.jc.subject.common.entity;
 
+import lombok.Data;
+import lombok.Getter;
+
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
 
-public class PageResult<T> {
+@Data
+public class PageResult<T> implements Serializable {
     private Integer pageNo=1;
 
     private Integer pageSize=20;
