@@ -15,6 +15,13 @@
         <module>jc-club-application-job</module>
         <module>jc-club-application-mq</module>
     </modules>
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.compilerVersion>1.8</maven.compiler.compilerVersion>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
     <dependencies>
         <dependency>
             <groupId>junit</groupId>
@@ -23,6 +30,8 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+
     <build>
         <finalName>jc-club--application</finalName>
     </build>

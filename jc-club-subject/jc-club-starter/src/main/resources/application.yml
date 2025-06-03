@@ -30,3 +30,7 @@ spring:
 
 
 privateKey: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAJwCWYtBJVrj6sgMvy/Jla55lRm3q/c+HK1jOTCsDXwt5zdyznU49TaMUFBIXfXhO25raYmxWjR+ZeXznDyzQD8CAwEAAQ==
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
