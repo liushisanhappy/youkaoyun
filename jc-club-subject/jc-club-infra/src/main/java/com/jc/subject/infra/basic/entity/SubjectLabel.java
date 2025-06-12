@@ -22,6 +22,8 @@ public class SubjectLabel implements Serializable {
      * 标签分类
      */
     private String labelName;
+
+    private Long categoryId;
 /**
      * 排序
      */

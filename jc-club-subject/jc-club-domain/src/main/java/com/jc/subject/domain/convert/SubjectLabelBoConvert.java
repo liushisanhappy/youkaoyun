@@ -15,6 +15,6 @@ public interface SubjectLabelBoConvert {
 
     SubjectLabel convertBoToCategory(SubjectLabelBO subjectLabelBO);
 
-    List<SubjectLabelBO> convertBoToLabelList(List<SubjectLabel> subjectLabelList);
+    List<SubjectLabelBO> convertLabelListToLabelBoList(List<SubjectLabel> subjectLabelList);
 
 }

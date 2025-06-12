@@ -67,8 +67,8 @@ public class SubjectLabelController {
         }
     }
 
-    @PostMapping("/queryCategoryById")
-    public Result<List<SubjectLabelDTO>> queryCategoryById(@RequestBody SubjectLabelDTO subjectLabelDTO) {
+    @PostMapping("/queryLabelByCategoryId")
+    public Result<List<SubjectLabelDTO>> queryLabelByCategoryId(@RequestBody SubjectLabelDTO subjectLabelDTO) {
         try {
             Preconditions.checkNotNull(subjectLabelDTO.getCategoryId(),"分类id不能为空");
             SubjectLabelBO subjectLabelBO = SubjectLabelDTOConvert.INSTANCE.convertDTOToCategory(subjectLabelDTO);
@@ -76,7 +76,7 @@ public class SubjectLabelController {
             List<SubjectLabelDTO> subjectLabelDTOS = SubjectLabelDTOConvert.INSTANCE.convertLabelToDTOList(subjectLabelBOList);
             return Result.ok(subjectLabelDTOS);
         }catch (Exception e) {
-            log.error("SubjectLabelController.queryCategoryById.error:{}",e.getMessage(), e);
+            log.error("SubjectLabelController.queryLabelByCategoryId.error:{}",e.getMessage(), e);
             return Result.fail(e.getMessage());
         }
     }

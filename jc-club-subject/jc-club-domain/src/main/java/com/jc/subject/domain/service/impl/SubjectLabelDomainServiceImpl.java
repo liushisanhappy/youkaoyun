@@ -1,11 +1,14 @@
 package com.jc.subject.domain.service.impl;
 
+import com.jc.subject.common.enums.CategoryTypeEnum;
 import com.jc.subject.common.enums.IsDeletedEnum;
 import com.jc.subject.domain.bo.SubjectLabelBO;
 import com.jc.subject.domain.convert.SubjectLabelBoConvert;
 import com.jc.subject.domain.service.SubjectLabelDomainService;
+import com.jc.subject.infra.basic.entity.SubjectCategory;
 import com.jc.subject.infra.basic.entity.SubjectLabel;
 import com.jc.subject.infra.basic.entity.SubjectMapping;
+import com.jc.subject.infra.basic.service.SubjectCategoryService;
 import com.jc.subject.infra.basic.service.SubjectLabelService;
 import com.jc.subject.infra.basic.service.SubjectMappingService;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +29,8 @@ public class SubjectLabelDomainServiceImpl implements SubjectLabelDomainService 
     private SubjectLabelService  subjectLabelService;
     @Resource
     private SubjectMappingService subjectMappingService;
+    @Resource
+    private SubjectCategoryService subjectCategoryService;
 
     @Override
     public Boolean add(SubjectLabelBO subjectLabelBO) {
@@ -52,6 +57,15 @@ public class SubjectLabelDomainServiceImpl implements SubjectLabelDomainService 
 
     @Override
     public List<SubjectLabelBO> queryCategoryById(SubjectLabelBO subjectLabelBO) {
+        //如果是一级标签返回所有标签
+        SubjectCategory subjectCategory = subjectCategoryService.queryById(subjectLabelBO.getCategoryId());
+        if (CategoryTypeEnum.PRIMARY.getCode() == subjectCategory.getCategoryType()){
+            SubjectLabel subjectLabel=new SubjectLabel();
+            subjectLabel.setCategoryId(subjectLabelBO.getCategoryId());
+            List<SubjectLabel> labelList= subjectLabelService.queryByCondtion(subjectLabel);
+            List<SubjectLabelBO> subjectLabelBOS = SubjectLabelBoConvert.INSTANCE.convertLabelListToLabelBoList(labelList);
+            return subjectLabelBOS;
+        }
         Long categoryId = subjectLabelBO.getCategoryId();
         SubjectMapping subjectMapping = new SubjectMapping();
         subjectMapping.setCategoryId(categoryId);
