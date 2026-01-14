@@ -1,0 +1,10 @@
+server:
+  port: 4000
+minio:
+  url: http://192.168.50.128:9000
+  accessKey: minioadmin
+  secretKey: minioadmin
+
+
+
+
